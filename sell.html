@@ -42,6 +42,11 @@
         <a href="/#services">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="/#contact">Contact</a>
+        <div class="nav-social">
+          <a href="https://www.instagram.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram-3d.webp" alt="Instagram"></a>
+          <a href="https://wa.me/17785586454" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="images/whatsapp-3d.webp" alt="WhatsApp"></a>
+          <a href="https://www.facebook.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook-3d.webp" alt="Facebook"></a>
+        </div>
         <a href="/#contact" class="nav-cta">Book Appointment</a>
       </div>
       <div class="nav-toggle">
@@ -290,6 +295,18 @@
           </div>
         </div>
         <div class="form-group">
+          <label>Watch Photos (up to 5 images)</label>
+          <div class="photo-upload-area" id="photoUploadArea">
+            <input type="file" name="photos" id="photoInput" multiple accept="image/*" hidden>
+            <div class="upload-placeholder" id="uploadPlaceholder">
+              <span class="upload-icon">&#128247;</span>
+              <p>Drag & drop photos here or <span class="upload-link">browse</span></p>
+              <p class="upload-hint">JPG, PNG, or WebP — max 5MB each</p>
+            </div>
+            <div class="photo-previews" id="photoPreviews"></div>
+          </div>
+        </div>
+        <div class="form-group">
           <label>Additional Notes</label>
           <textarea name="notes" placeholder="Anything else you'd like us to know about your timepiece&mdash;service history, scratches, modifications, etc."></textarea>
         </div>
@@ -362,6 +379,70 @@
   <script src="js/main.js"></script>
 
   <script>
+    // Photo Upload Handler
+    const uploadArea = document.getElementById('photoUploadArea');
+    const photoInput = document.getElementById('photoInput');
+    const photoPreviews = document.getElementById('photoPreviews');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    let selectedFiles = [];
+
+    if (uploadArea) {
+      uploadArea.addEventListener('click', () => photoInput.click());
+
+      uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.classList.add('drag-over');
+      });
+
+      uploadArea.addEventListener('dragleave', () => {
+        uploadArea.classList.remove('drag-over');
+      });
+
+      uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove('drag-over');
+        addFiles(e.dataTransfer.files);
+      });
+
+      photoInput.addEventListener('change', () => {
+        addFiles(photoInput.files);
+        photoInput.value = '';
+      });
+    }
+
+    function addFiles(fileList) {
+      const newFiles = Array.from(fileList).filter(f => f.type.startsWith('image/'));
+      selectedFiles = selectedFiles.concat(newFiles).slice(0, 5);
+      renderPreviews();
+    }
+
+    function renderPreviews() {
+      photoPreviews.innerHTML = '';
+      if (selectedFiles.length === 0) {
+        uploadPlaceholder.style.display = '';
+        return;
+      }
+      uploadPlaceholder.style.display = 'none';
+      selectedFiles.forEach((file, i) => {
+        const div = document.createElement('div');
+        div.className = 'photo-preview';
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'photo-preview-remove';
+        btn.innerHTML = '&times;';
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectedFiles.splice(i, 1);
+          renderPreviews();
+        });
+        div.appendChild(img);
+        div.appendChild(btn);
+        photoPreviews.appendChild(div);
+      });
+    }
+
     // Sell Form Handler
     const sellForm = document.getElementById('sellForm');
     if (sellForm) {
@@ -372,30 +453,26 @@
         btn.textContent = 'SENDING...';
         btn.disabled = true;
 
-        const formData = new FormData(sellForm);
-        const accompaniments = formData.getAll('accompaniments');
-        const nameParts = (formData.get('name') || '').trim().split(' ');
+        const fd = new FormData(sellForm);
+        const accompaniments = fd.getAll('accompaniments');
+        const nameParts = (fd.get('name') || '').trim().split(' ');
 
-        const data = {
-          first_name: nameParts[0] || '',
-          last_name: nameParts.slice(1).join(' ') || '',
-          email: formData.get('email'),
-          phone: formData.get('phone'),
-          interest: 'sell',
-          message: [
-            'Intent: ' + formData.get('intent'),
-            'Brand/Model: ' + formData.get('brandModel'),
-            'Condition: ' + formData.get('condition'),
-            'Accompaniments: ' + (accompaniments.length ? accompaniments.join(', ') : 'None'),
-            'Notes: ' + (formData.get('notes') || 'N/A')
-          ].join('\n')
-        };
+        const submitData = new FormData();
+        submitData.append('first_name', nameParts[0] || '');
+        submitData.append('last_name', nameParts.slice(1).join(' ') || '');
+        submitData.append('email', fd.get('email'));
+        submitData.append('phone', fd.get('phone') || '');
+        submitData.append('intent', fd.get('intent'));
+        submitData.append('brandModel', fd.get('brandModel'));
+        submitData.append('condition', fd.get('condition'));
+        submitData.append('accompaniments', accompaniments.length ? accompaniments.join(', ') : 'None');
+        submitData.append('notes', fd.get('notes') || '');
+        selectedFiles.forEach(f => submitData.append('photos', f));
 
         try {
-          const res = await fetch('/api/contacts', {
+          const res = await fetch('/api/contacts/sell', {
             method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(data)
+            body: submitData
           });
           if (!res.ok) throw new Error('Failed to send');
           btn.textContent = 'SUBMITTED SUCCESSFULLY';
@@ -405,6 +482,8 @@
             btn.style.background = '';
             btn.disabled = false;
             sellForm.reset();
+            selectedFiles = [];
+            renderPreviews();
           }, 3000);
         } catch (err) {
           btn.textContent = 'SUBMISSION FAILED';

@@ -1,8 +1,36 @@
 const express = require('express');
 const { getDb } = require('../config/database');
 const { authenticate } = require('../middleware/auth');
+const upload = require('../middleware/upload');
 
 const router = express.Router();
+
+// Public: sell/trade form with photo uploads (no auth)
+router.post('/sell', upload.array('photos', 5), (req, res) => {
+  const { first_name, last_name, email, phone, intent, brandModel, condition, accompaniments, notes } = req.body;
+  if (!first_name || !last_name || !email || !brandModel) {
+    return res.status(400).json({ error: 'Name, email, and brand/model are required' });
+  }
+
+  const photoUrls = (req.files || []).map(f => `/uploads/${f.filename}`);
+
+  const message = [
+    'Intent: ' + (intent || 'N/A'),
+    'Brand/Model: ' + brandModel,
+    'Condition: ' + (condition || 'N/A'),
+    'Accompaniments: ' + (accompaniments || 'None'),
+    'Notes: ' + (notes || 'N/A'),
+    photoUrls.length ? 'Photos: ' + photoUrls.join(', ') : ''
+  ].filter(Boolean).join('\n');
+
+  const db = getDb();
+  const result = db.prepare(`
+    INSERT INTO contact_submissions (first_name, last_name, email, phone, interest, message)
+    VALUES (?, ?, ?, ?, ?, ?)
+  `).run(first_name, last_name, email, phone || null, 'sell', message);
+
+  res.status(201).json({ message: 'Thank you! We will be in touch shortly.', id: result.lastInsertRowid });
+});
 
 // Public: submit contact form (no auth)
 router.post('/', (req, res) => {
