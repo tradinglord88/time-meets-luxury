@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and buy authenticated luxury watches from Time Meets Luxury Watches Inc. Rolex, Audemars Piguet, Cartier, Jaeger-LeCoultre and more.">
+  <meta name="keywords" content="buy luxury watch, Rolex, Audemars Piguet, Cartier, Patek Philippe, Vancouver watch dealer">
+  <title>Buy Luxury Watches | Time Meets Luxury Watches Inc.</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="images/logo.png">
+</head>
+<body>
+
+  <!-- ========== PRELOADER ========== -->
+  <div id="preloader">
+    <div class="preloader-content">
+      <img src="images/logo.png" alt="TMLW" class="preloader-logo">
+      <div class="preloader-bar">
+        <div class="preloader-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="/" class="nav-logo">
+        <img src="images/logo.png" alt="Time Meets Luxury Watches">
+      </a>
+      <div class="nav-links">
+        <a href="/#about">About</a>
+        <a href="buy.html">Buy</a>
+        <a href="sell.html">Sell / Trade</a>
+        <a href="/#services">Services</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="/#contact">Contact</a>
+        <div class="nav-social">
+          <a href="https://www.instagram.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Instagram"><img src="images/instagram-3d.webp" alt="Instagram"></a>
+          <a href="https://wa.me/17785586454" target="_blank" rel="noopener" aria-label="WhatsApp"><img src="images/whatsapp-3d.webp" alt="WhatsApp"></a>
+          <a href="https://www.facebook.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Facebook"><img src="images/facebook-3d.webp" alt="Facebook"></a>
+        </div>
+        <a href="/#contact" class="nav-cta">Book Appointment</a>
+      </div>
+      <div class="nav-toggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="page-hero">
+    <div class="hero-bg">
+      <img src="images/hero/watch-dark.jpg" alt="Luxury Watch">
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="page-hero-content">
+        <span class="hero-label">Curated Collection</span>
+        <h1 class="hero-title">
+          Meet Our <span class="gold">Luxury</span>
+        </h1>
+        <p class="hero-desc">
+          Each timepiece in our collection is hand-selected, authenticated by our certified watchmakers,
+          and presented with the care it deserves. From iconic Rolex references to haute horlogerie
+          from Audemars Piguet and Cartier.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BROKERAGE BANNER ========== -->
+  <section class="section-padding" id="brokerage" style="background: var(--black); padding: 4rem 0;">
+    <div class="container">
+      <div class="brokerage-banner reveal">
+        <div class="brokerage-content">
+          <span class="section-label">Brokerage Services</span>
+          <h2 style="font-size: 1.6rem; font-family: var(--font-heading); margin-bottom: 0.8rem;">
+            Looking for a Specific Timepiece?
+          </h2>
+          <p style="color: var(--gray-light); line-height: 1.8; max-width: 600px;">
+            Have a watch in mind that you'd like to add to your collection? Our brokerage team can
+            source virtually any reference worldwide. Tell us what you're after and we'll find it for you.
+          </p>
+        </div>
+        <a href="/#contact" class="btn btn-primary">Start a Search &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BRAND FILTER ========== -->
+  <section style="background: var(--black-soft); padding: 0; border-bottom: 1px solid var(--black-border);">
+    <div class="container">
+      <div class="brand-filter" id="brandFilter">
+        <button class="brand-filter-btn active" data-brand="all">All</button>
+        <button class="brand-filter-btn" data-brand="rolex">Rolex</button>
+        <button class="brand-filter-btn" data-brand="audemars-piguet">Audemars Piguet</button>
+        <button class="brand-filter-btn" data-brand="cartier">Cartier</button>
+        <button class="brand-filter-btn" data-brand="jaeger-lecoultre">Jaeger-LeCoultre</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRODUCT GRID ========== -->
+  <section class="section-padding" style="background: var(--black-soft);">
+    <div class="container">
+      <div class="product-grid" id="productGrid">
+
+        <!-- Rolex Sky-Dweller -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-sky-dweller/1.jpg" alt="Rolex Sky-Dweller" class="active">
+              <img src="images/products/rolex-sky-dweller/2.jpg" alt="Rolex Sky-Dweller">
+              <img src="images/products/rolex-sky-dweller/3.jpg" alt="Rolex Sky-Dweller">
+              <img src="images/products/rolex-sky-dweller/4.jpg" alt="Rolex Sky-Dweller">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Sky-Dweller</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Land-Dweller -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-land-dweller/1.jpg" alt="Rolex Land-Dweller" class="active">
+              <img src="images/products/rolex-land-dweller/2.jpg" alt="Rolex Land-Dweller">
+              <img src="images/products/rolex-land-dweller/3.jpg" alt="Rolex Land-Dweller">
+              <img src="images/products/rolex-land-dweller/4.jpg" alt="Rolex Land-Dweller">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Land-Dweller</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Oyster Perpetual -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-oyster-perpetual/1.jpg" alt="Rolex Oyster Perpetual" class="active">
+              <img src="images/products/rolex-oyster-perpetual/2.jpg" alt="Rolex Oyster Perpetual">
+              <img src="images/products/rolex-oyster-perpetual/3.jpg" alt="Rolex Oyster Perpetual">
+              <img src="images/products/rolex-oyster-perpetual/4.jpg" alt="Rolex Oyster Perpetual">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Oyster Perpetual</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Daytona -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-daytona/1.jpg" alt="Rolex Daytona" class="active">
+              <img src="images/products/rolex-daytona/2.jpg" alt="Rolex Daytona">
+              <img src="images/products/rolex-daytona/3.jpg" alt="Rolex Daytona">
+              <img src="images/products/rolex-daytona/4.jpg" alt="Rolex Daytona">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Daytona</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Datejust -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-datejust/1.jpg" alt="Rolex Datejust" class="active">
+              <img src="images/products/rolex-datejust/2.jpg" alt="Rolex Datejust">
+              <img src="images/products/rolex-datejust/3.jpg" alt="Rolex Datejust">
+              <img src="images/products/rolex-datejust/4.jpg" alt="Rolex Datejust">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Datejust</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Submariner -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-submariner/1.jpg" alt="Rolex Submariner" class="active">
+              <img src="images/products/rolex-submariner/2.jpg" alt="Rolex Submariner">
+              <img src="images/products/rolex-submariner/3.jpg" alt="Rolex Submariner">
+              <img src="images/products/rolex-submariner/4.jpg" alt="Rolex Submariner">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Submariner</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Datejust II -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-datejust-2/1.jpg" alt="Rolex Datejust II" class="active">
+              <img src="images/products/rolex-datejust-2/2.jpg" alt="Rolex Datejust II">
+              <img src="images/products/rolex-datejust-2/3.jpg" alt="Rolex Datejust II">
+              <img src="images/products/rolex-datejust-2/4.jpg" alt="Rolex Datejust II">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Datejust II</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Audemars Piguet Royal Oak -->
+        <div class="product-card reveal" data-brand="audemars-piguet">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/ap-royal-oak/1.jpg" alt="Audemars Piguet Royal Oak" class="active">
+              <img src="images/products/ap-royal-oak/2.jpg" alt="Audemars Piguet Royal Oak">
+              <img src="images/products/ap-royal-oak/3.jpg" alt="Audemars Piguet Royal Oak">
+              <img src="images/products/ap-royal-oak/4.jpg" alt="Audemars Piguet Royal Oak">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Audemars Piguet</span>
+            <h3 class="product-name">Royal Oak</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Cartier Tank -->
+        <div class="product-card reveal" data-brand="cartier">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/cartier-tank/1.jpg" alt="Cartier Tank" class="active">
+              <img src="images/products/cartier-tank/2.jpg" alt="Cartier Tank">
+              <img src="images/products/cartier-tank/3.jpg" alt="Cartier Tank">
+              <img src="images/products/cartier-tank/4.jpg" alt="Cartier Tank">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Cartier</span>
+            <h3 class="product-name">Tank</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Cartier Tank Solarbeat -->
+        <div class="product-card reveal" data-brand="cartier">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/cartier-tank-solarbeat/1.jpg" alt="Cartier Tank Solarbeat" class="active">
+              <img src="images/products/cartier-tank-solarbeat/2.jpg" alt="Cartier Tank Solarbeat">
+              <img src="images/products/cartier-tank-solarbeat/3.jpg" alt="Cartier Tank Solarbeat">
+              <img src="images/products/cartier-tank-solarbeat/4.jpg" alt="Cartier Tank Solarbeat">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Cartier</span>
+            <h3 class="product-name">Tank Solarbeat</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex GMT -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-gmt/1.jpg" alt="Rolex GMT-Master II" class="active">
+              <img src="images/products/rolex-gmt/2.jpg" alt="Rolex GMT-Master II">
+              <img src="images/products/rolex-gmt/3.jpg" alt="Rolex GMT-Master II">
+              <img src="images/products/rolex-gmt/4.jpg" alt="Rolex GMT-Master II">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">GMT-Master II</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Cartier Santos -->
+        <div class="product-card reveal" data-brand="cartier">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/cartier-santos/1.jpg" alt="Cartier Santos" class="active">
+              <img src="images/products/cartier-santos/2.jpg" alt="Cartier Santos">
+              <img src="images/products/cartier-santos/3.jpg" alt="Cartier Santos">
+              <img src="images/products/cartier-santos/4.jpg" alt="Cartier Santos">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Cartier</span>
+            <h3 class="product-name">Santos</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Yachtmaster -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-yachtmaster/1.jpg" alt="Rolex Yacht-Master" class="active">
+              <img src="images/products/rolex-yachtmaster/2.jpg" alt="Rolex Yacht-Master">
+              <img src="images/products/rolex-yachtmaster/3.jpg" alt="Rolex Yacht-Master">
+              <img src="images/products/rolex-yachtmaster/4.jpg" alt="Rolex Yacht-Master">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Yacht-Master</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Rolex Day-Date -->
+        <div class="product-card reveal" data-brand="rolex">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/rolex-day-date/1.jpg" alt="Rolex Day-Date" class="active">
+              <img src="images/products/rolex-day-date/2.jpg" alt="Rolex Day-Date">
+              <img src="images/products/rolex-day-date/3.jpg" alt="Rolex Day-Date">
+              <img src="images/products/rolex-day-date/4.jpg" alt="Rolex Day-Date">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Rolex</span>
+            <h3 class="product-name">Day-Date</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Jaeger-LeCoultre Reverso -->
+        <div class="product-card reveal" data-brand="jaeger-lecoultre">
+          <div class="product-image-slider">
+            <div class="product-images">
+              <img src="images/products/jlc-reverso/1.jpg" alt="Jaeger-LeCoultre Reverso Duoface" class="active">
+              <img src="images/products/jlc-reverso/2.jpg" alt="Jaeger-LeCoultre Reverso Duoface">
+              <img src="images/products/jlc-reverso/3.jpg" alt="Jaeger-LeCoultre Reverso Duoface">
+              <img src="images/products/jlc-reverso/4.jpg" alt="Jaeger-LeCoultre Reverso Duoface">
+              <img src="images/products/jlc-reverso/5.jpg" alt="Jaeger-LeCoultre Reverso Duoface">
+            </div>
+            <div class="product-dots">
+              <span class="product-dot active"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+              <span class="product-dot"></span>
+            </div>
+            <button class="product-arrow product-arrow-left">&lsaquo;</button>
+            <button class="product-arrow product-arrow-right">&rsaquo;</button>
+          </div>
+          <div class="product-info">
+            <span class="product-brand">Jaeger-LeCoultre</span>
+            <h3 class="product-name">Reverso Duoface</h3>
+            <a href="/#contact" class="product-inquire">Inquire &rarr;</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="images/logo.png" alt="Time Meets Luxury Watches">
+          <p>
+            Your trusted source for authentic luxury timepieces and bespoke jewellery.
+            Buy, sell, trade, and service the world's finest watches with confidence.
+          </p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://www.facebook.com/timemeetsluxurywatches" target="_blank" rel="noopener" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="/#about">About Us</a></li>
+            <li><a href="buy.html">Buy a Watch</a></li>
+            <li><a href="sell.html">Sell / Trade</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="/#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="buy.html">Buy a Watch</a></li>
+            <li><a href="sell.html">Sell Your Watch</a></li>
+            <li><a href="sell.html">Trade &amp; Consignment</a></li>
+            <li><a href="/#services">Repair &amp; Restoration</a></li>
+            <li><a href="/#services">Advisory &amp; Brokerage</a></li>
+          </ul>
+        </div>
+        <div class="footer-column footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Get notified about new arrivals and exclusive offers.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Your email" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-disclaimer">
+        <p>An independent watch dealer/service provider and is not sponsored by, associated with, and/or affiliated with Rolex, S.A. and other marketed brands.</p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Time Meets Luxury Watches Inc. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="/admin/login.html">Staff Login</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== BACK TO TOP ========== -->
+  <button class="back-to-top" aria-label="Back to top">&uarr;</button>
+
+  <!-- JavaScript -->
+  <script src="js/main.js"></script>
+
+  <script>
+    // Brand Filter
+    const filterBtns = document.querySelectorAll('.brand-filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const brand = btn.dataset.brand;
+        productCards.forEach(card => {
+          if (brand === 'all' || card.dataset.brand === brand) {
+            card.style.display = '';
+            setTimeout(() => { card.classList.add('visible'); }, 10);
+          } else {
+            card.classList.remove('visible');
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Product Image Sliders
+    document.querySelectorAll('.product-image-slider').forEach(slider => {
+      const images = slider.querySelectorAll('.product-images img');
+      const dots = slider.querySelectorAll('.product-dot');
+      const leftArrow = slider.querySelector('.product-arrow-left');
+      const rightArrow = slider.querySelector('.product-arrow-right');
+      let current = 0;
+
+      function goTo(idx) {
+        images[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (idx + images.length) % images.length;
+        images[current].classList.add('active');
+        dots[current].classList.add('active');
+      }
+
+      leftArrow.addEventListener('click', (e) => { e.stopPropagation(); goTo(current - 1); });
+      rightArrow.addEventListener('click', (e) => { e.stopPropagation(); goTo(current + 1); });
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', (e) => { e.stopPropagation(); goTo(i); });
+      });
+
+      // Touch swipe
+      let startX = 0;
+      slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      slider.addEventListener('touchend', (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(current + (diff > 0 ? 1 : -1));
+      }, { passive: true });
+    });
+  </script>
+
+</body>
+</html>
