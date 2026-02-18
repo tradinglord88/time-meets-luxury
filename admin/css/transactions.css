@@ -1,0 +1,39 @@
+/* ===========================
+   TRANSACTIONS PAGE STYLES
+   =========================== */
+
+.txn-summary-bar {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px; margin-bottom: 24px;
+}
+.txn-summary-item {
+  background: var(--black-card); border: 1px solid var(--black-border);
+  border-radius: var(--radius-lg); padding: 16px 20px; text-align: center;
+}
+.txn-summary-label { font-size: 0.72rem; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
+.txn-summary-value { font-size: 1.3rem; font-weight: 700; margin-top: 4px; }
+
+/* Audit Trail */
+.audit-timeline { padding: 12px 0; }
+.audit-item {
+  display: flex; gap: 16px; padding: 10px 0;
+  position: relative;
+}
+.audit-item::before {
+  content: ''; position: absolute; left: 15px; top: 36px;
+  bottom: -10px; width: 1px; background: var(--black-border);
+}
+.audit-item:last-child::before { display: none; }
+.audit-dot {
+  width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; background: var(--black); border: 2px solid var(--black-border);
+}
+.audit-dot.created { border-color: var(--green); color: var(--green); }
+.audit-dot.updated { border-color: var(--blue); color: var(--blue); }
+.audit-dot.completed { border-color: var(--gold); color: var(--gold); }
+.audit-dot.deleted { border-color: var(--red); color: var(--red); }
+.audit-content { flex: 1; }
+.audit-action { font-size: 0.85rem; font-weight: 500; color: var(--white); }
+.audit-details { font-size: 0.8rem; color: var(--gray-light); margin-top: 2px; }
+.audit-meta { font-size: 0.72rem; color: var(--gray); margin-top: 4px; }

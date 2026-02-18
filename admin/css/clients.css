@@ -1,0 +1,70 @@
+/* ===========================
+   CLIENTS PAGE STYLES
+   =========================== */
+
+.client-list-item {
+  display: flex; align-items: center; gap: 16px;
+  padding: 14px 16px; border-bottom: 1px solid var(--black-border);
+  cursor: pointer; transition: var(--transition);
+}
+.client-list-item:hover { background: var(--black-hover); }
+.client-list-item:last-child { border-bottom: none; }
+
+.client-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.client-avatar.platinum { background: rgba(201,168,76,0.2); color: var(--gold); }
+.client-avatar.gold { background: rgba(243,156,18,0.2); color: var(--orange); }
+.client-avatar.silver { background: rgba(192,192,192,0.2); color: #c0c0c0; }
+.client-avatar.standard { background: rgba(136,136,136,0.15); color: var(--gray); }
+
+.client-info { flex: 1; min-width: 0; }
+.client-name { font-size: 0.9rem; font-weight: 500; color: var(--white); }
+.client-meta { font-size: 0.78rem; color: var(--gray); display: flex; gap: 12px; flex-wrap: wrap; }
+
+.client-stats { text-align: right; flex-shrink: 0; }
+.client-spent { font-size: 0.9rem; font-weight: 600; color: var(--gold); }
+.client-txns { font-size: 0.75rem; color: var(--gray); }
+
+/* Client Detail */
+.client-detail-header {
+  display: flex; align-items: center; gap: 20px;
+  padding: 24px; background: var(--black-card);
+  border: 1px solid var(--black-border); border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+}
+.client-detail-avatar {
+  width: 72px; height: 72px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; flex-shrink: 0;
+}
+.client-detail-info h2 { font-size: 1.3rem; margin-bottom: 4px; }
+.client-detail-info .detail-meta {
+  display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem; color: var(--gray);
+}
+.client-detail-info .detail-meta span { display: flex; align-items: center; gap: 4px; }
+.client-detail-actions { margin-left: auto; display: flex; gap: 8px; }
+
+/* Notes timeline */
+.notes-timeline { }
+.note-item {
+  display: flex; gap: 12px; padding: 14px 0;
+  border-bottom: 1px solid var(--black-border);
+}
+.note-item:last-child { border-bottom: none; }
+.note-type-icon {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+}
+.note-type-icon.call { background: rgba(46,204,113,0.15); color: var(--green); }
+.note-type-icon.email { background: rgba(52,152,219,0.15); color: var(--blue); }
+.note-type-icon.meeting { background: rgba(155,89,182,0.15); color: var(--purple); }
+.note-type-icon.note { background: rgba(243,156,18,0.15); color: var(--orange); }
+.note-content { flex: 1; }
+.note-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.note-author { font-size: 0.8rem; font-weight: 500; color: var(--white); }
+.note-date { font-size: 0.75rem; color: var(--gray); }
+.note-text { font-size: 0.85rem; color: var(--gray-light); line-height: 1.5; }

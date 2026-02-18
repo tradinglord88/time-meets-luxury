@@ -1,0 +1,94 @@
+/* ===========================
+   CALENDAR PAGE STYLES
+   =========================== */
+
+.calendar-wrapper {
+  display: grid; grid-template-columns: 1fr 340px; gap: 20px;
+}
+
+.calendar-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.calendar-nav {
+  display: flex; align-items: center; gap: 12px;
+}
+.calendar-nav button {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--gray-dark); border: none; color: var(--white);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); font-size: 0.9rem;
+}
+.calendar-nav button:hover { background: var(--gold); color: var(--black); }
+.calendar-month-title {
+  font-family: var(--font-heading); font-size: 1.15rem; min-width: 180px;
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--black-border); border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+.calendar-day-header {
+  padding: 10px; text-align: center; font-size: 0.72rem;
+  color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px;
+  background: var(--black-card); border-bottom: 1px solid var(--black-border);
+}
+.calendar-day {
+  min-height: 80px; padding: 8px;
+  border-right: 1px solid var(--black-border);
+  border-bottom: 1px solid var(--black-border);
+  cursor: pointer; transition: var(--transition);
+  background: var(--black-soft);
+}
+.calendar-day:nth-child(7n) { border-right: none; }
+.calendar-day:hover { background: var(--black-hover); }
+.calendar-day.other-month { opacity: 0.3; }
+.calendar-day.today { background: rgba(201,168,76,0.05); }
+.calendar-day.selected { background: rgba(201,168,76,0.1); border-color: var(--gold); }
+.calendar-day .day-number {
+  font-size: 0.82rem; font-weight: 500; color: var(--gray-light); margin-bottom: 4px;
+}
+.calendar-day.today .day-number { color: var(--gold); font-weight: 700; }
+.calendar-day .day-dots {
+  display: flex; gap: 3px; flex-wrap: wrap;
+}
+.apt-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+}
+.apt-dot.consultation { background: var(--blue); }
+.apt-dot.viewing { background: var(--gold); }
+.apt-dot.service { background: var(--green); }
+.apt-dot.appraisal { background: var(--purple); }
+
+/* Sidebar appointments list */
+.calendar-sidebar .card { height: 100%; }
+.calendar-sidebar .apt-sidebar-date {
+  font-size: 0.85rem; font-weight: 600; color: var(--gold); margin-bottom: 12px;
+}
+.calendar-apt-item {
+  padding: 10px 12px; background: var(--black);
+  border-radius: var(--radius); margin-bottom: 8px;
+  border-left: 3px solid var(--gray-dark); cursor: pointer;
+  transition: var(--transition);
+}
+.calendar-apt-item:hover { border-left-color: var(--gold); }
+.calendar-apt-item.consultation { border-left-color: var(--blue); }
+.calendar-apt-item.viewing { border-left-color: var(--gold); }
+.calendar-apt-item.service { border-left-color: var(--green); }
+.calendar-apt-item.appraisal { border-left-color: var(--purple); }
+.calendar-apt-title { font-size: 0.82rem; font-weight: 500; color: var(--white); }
+.calendar-apt-meta { font-size: 0.73rem; color: var(--gray); margin-top: 2px; }
+
+.apt-legend {
+  display: flex; gap: 16px; flex-wrap: wrap; margin-top: 16px;
+  padding-top: 12px; border-top: 1px solid var(--black-border);
+}
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.73rem; color: var(--gray); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+@media (max-width: 900px) {
+  .calendar-wrapper { grid-template-columns: 1fr; }
+  .calendar-day { min-height: 50px; padding: 4px; }
+}

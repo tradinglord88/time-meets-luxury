@@ -1,0 +1,60 @@
+/* ===========================
+   DASHBOARD PAGE STYLES
+   =========================== */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+.dashboard-grid .card.full-width {
+  grid-column: 1 / -1;
+}
+.chart-container {
+  position: relative; height: 280px;
+}
+.chart-container canvas {
+  max-height: 100%;
+}
+
+/* Recent transactions table */
+.recent-txn-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px solid var(--black-border);
+}
+.recent-txn-row:last-child { border-bottom: none; }
+.txn-info { display: flex; align-items: center; gap: 12px; }
+.txn-type-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.85rem;
+}
+.txn-type-icon.sale { background: rgba(46,204,113,0.15); color: var(--green); }
+.txn-type-icon.purchase { background: rgba(231,76,60,0.15); color: var(--red); }
+.txn-type-icon.trade { background: rgba(52,152,219,0.15); color: var(--blue); }
+.txn-type-icon.consignment { background: rgba(155,89,182,0.15); color: var(--purple); }
+.txn-details .txn-title { font-size: 0.85rem; color: var(--white); }
+.txn-details .txn-sub { font-size: 0.75rem; color: var(--gray); }
+.txn-amount { font-weight: 600; font-size: 0.9rem; }
+.txn-amount.positive { color: var(--green); }
+.txn-amount.negative { color: var(--red); }
+
+/* Upcoming appointments */
+.apt-item {
+  display: flex; gap: 12px; padding: 10px 0;
+  border-bottom: 1px solid var(--black-border);
+}
+.apt-item:last-child { border-bottom: none; }
+.apt-date-box {
+  width: 48px; text-align: center; flex-shrink: 0;
+  background: var(--black); border-radius: var(--radius); padding: 6px;
+}
+.apt-date-box .day { font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+.apt-date-box .month { font-size: 0.65rem; color: var(--gray); text-transform: uppercase; }
+.apt-details .apt-title { font-size: 0.85rem; color: var(--white); }
+.apt-details .apt-sub { font-size: 0.75rem; color: var(--gray); }
+
+@media (max-width: 900px) {
+  .dashboard-grid { grid-template-columns: 1fr; }
+}
